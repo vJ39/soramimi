@@ -1,0 +1,31 @@
+[package]
+name = "soramimi-rs"
+version = "0.1.0"
+edition = "2021"
+description = "手元の音声を「空耳っぽいカタカナ」にする道具"
+license = "MIT"
+repository = "https://github.com/vJ39/soramimi"
+publish = false
+
+# サーバー本体のワークスペースには入れない(独立した cargo プロジェクト)。
+[workspace]
+
+[features]
+# Mac の GPU(Metal)で認識する。既定は CPU。
+metal = ["candle-core/metal", "candle-nn/metal", "candle-transformers/metal"]
+
+[dependencies]
+anyhow = "1"
+byteorder = "1.5"
+candle-core = "0.11.1"
+candle-nn = "0.11.1"
+candle-transformers = "0.11.1"
+clap = { version = "4", features = ["derive"] }
+hf-hub = "0.4.3"
+rand = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokenizers = "0.23"
+
+[profile.release]
+opt-level = 3

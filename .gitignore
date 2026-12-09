@@ -1,0 +1,15 @@
+# ビルド物・音声・モデルは Git に入れない
+target/
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.ogg
+*.aac
+*.opus
+*.mp4
+*.webm
+*.safetensors
+*.gguf
+*.bin
+models/
